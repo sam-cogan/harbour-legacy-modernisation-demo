@@ -1,0 +1,7 @@
+@model Harbour.Data.Entities.Policy
+@{ ViewBag.Title = "Policy bound"; }
+<p>Policy @Model.Id starts @Model.StartDate.ToString("d MMM yyyy")</p>
+<form asp-controller="Policy" asp-action="Cancel" method="post">
+    <input type="hidden" name="policyId" value="@Model.Id" />
+    <input type="submit" value="Cancel policy" />
+</form>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Required for SnapshotSerializer (quote archive). -->
+    <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Harbour.Common\Harbour.Common.csproj" />
+    <ProjectReference Include="..\Harbour.Data\Harbour.Data.csproj" />
+    <ProjectReference Include="..\Harbour.Domain\Harbour.Domain.csproj" />
+    <ProjectReference Include="..\Harbour.Reports\Harbour.Reports.csproj" />
+  </ItemGroup>
+
+</Project>

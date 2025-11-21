@@ -1,0 +1,14 @@
+@model Harbour.Domain.Models.QuoteRequest
+@{ ViewBag.Title = "Get a quote"; }
+<form asp-action="Create" method="post">
+    <p>Age <input asp-for="DriverAge" /></p>
+    <p>Postcode <input asp-for="Postcode" /></p>
+    <p>Vehicle group <input asp-for="VehicleGroup" /></p>
+    <p>Annual mileage <input asp-for="AnnualMileage" /></p>
+    <p>Voluntary excess <input asp-for="VoluntaryExcess" /></p>
+    <p>No claims years <input asp-for="NoClaimsYears" /></p>
+    <p>Claims in last 5 years <input asp-for="ClaimsLast5Years" /></p>
+    <p>Conviction points <input asp-for="ConvictionPoints" /></p>
+    <p>Payment <select asp-for="PaymentFrequency"><option>Annual</option><option>Monthly</option></select></p>
+    <input type="submit" value="Quote" />
+</form>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Harbour.Common\Harbour.Common.csproj" />
+    <ProjectReference Include="..\Harbour.Data\Harbour.Data.csproj" />
+  </ItemGroup>
+
+</Project>
