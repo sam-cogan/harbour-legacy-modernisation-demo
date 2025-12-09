@@ -23,6 +23,7 @@ namespace Harbour.Domain
             if (area == "BT") r = r * 0.9m;
             else if (area == "G" || area == "L") r = r * 1.18m;
             else if (area == "M") r = r * 1.12m;
+            else if (Array.IndexOf(london, area) >= 0) r = r * 1.25m;
 
             if (q.ClaimsLast5Years > 2) r = r * 1.2m;
             else if (q.ClaimsLast5Years > 0) r = r * 1.1m;
