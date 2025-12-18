@@ -23,6 +23,8 @@ namespace Harbour.Domain
             }
 
             decimal premium = _calc.Calculate(request);
+            decimal cap = decimal.Parse(AppConfig.Get("Harbour:MaxPremium", "5000"));
+            if (premium > cap) premium = cap;
 
             string agent = "system";
 
