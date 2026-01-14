@@ -42,6 +42,8 @@ namespace Harbour.Domain
             }
             r = r * (1m - d);
 
+            if (q.AnnualMileage > 12000) r = r * (1m + (q.AnnualMileage - 12000) / 100000m);
+
             decimal p = b * r;
             if (q.PaymentFrequency == "Monthly") p = p * 1.1m;
             return Math.Round(p, 2);
