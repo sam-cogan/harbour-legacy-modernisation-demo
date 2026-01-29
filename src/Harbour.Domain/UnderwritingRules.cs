@@ -12,6 +12,7 @@ namespace Harbour.Domain
             if (q.ConvictionPoints >= 12) return UnderwritingDecision.Decline;
             if (q.ClaimsLast5Years > 3) return UnderwritingDecision.Decline;
             if (q.ConvictionPoints >= 9 || q.ClaimsLast5Years == 3) return UnderwritingDecision.Refer;
+            if (q.DriverAge < 21 && q.VehicleGroup > 30) return UnderwritingDecision.Refer;
             return UnderwritingDecision.Accept;
         }
     }
