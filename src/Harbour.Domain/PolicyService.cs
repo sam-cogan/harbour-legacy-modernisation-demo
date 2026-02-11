@@ -26,6 +26,16 @@ namespace Harbour.Domain
             _repo.Save(policy);
             quote.Status = "Bound";
             _repo.Save(quote);
+            _repo.Archive(quote.Id, SnapshotSerializer.Serialize(new QuoteSnapshot
+            {
+                QuoteId = quote.Id,
+                Postcode = quote.Postcode,
+                DriverAge = quote.DriverAge,
+                VehicleGroup = quote.VehicleGroup,
+                Premium = quote.Premium,
+                Status = quote.Status,
+                TakenOn = Clock.Now()
+            }), Clock.Now());
             Logger.Log("Bound policy " + policy.Id);
             return policy;
         }
