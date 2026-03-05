@@ -26,7 +26,7 @@ namespace Harbour.Domain
             decimal cap = decimal.Parse(AppConfig.Get("Harbour:MaxPremium", "5000"));
             if (premium > cap) premium = cap;
 
-            string agent = "system";
+            string agent = RequestContext.CurrentUser ?? "system";
 
             var quote = new Quote
             {
