@@ -49,7 +49,7 @@ namespace Harbour.Domain
             else if (q.VoluntaryExcess >= 100) r = r * 0.98m;
 
             decimal p = b * r;
-            if (q.PaymentFrequency == "Monthly") p = p * 1.1m;
+            if (q.PaymentFrequency == "Monthly") p = p * 1.125m;
             return Math.Round(p, 2);
         }
     }
