@@ -5,6 +5,7 @@
 {
     <p>Quote reference: @Model.QuoteId</p>
     <p>Annual premium: @Model.Premium.Value.ToString("C", new System.Globalization.CultureInfo("en-GB"))</p>
+    <p>Monthly estimate: @(((decimal)ViewBag.Monthly).ToString("C", new System.Globalization.CultureInfo("en-GB")))</p>
     <form asp-controller="Policy" asp-action="Bind" method="post">
         <input type="hidden" name="quoteId" value="@Model.QuoteId" />
         <input type="submit" value="Buy policy" />

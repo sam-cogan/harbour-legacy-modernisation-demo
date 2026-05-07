@@ -15,7 +15,13 @@ namespace Harbour.Web.Controllers
         {
             if (!ModelState.IsValid) return View(model);
             var result = new Harbour.Domain.QuoteService().CreateQuote(model);
+            ViewBag.Monthly = result.Premium.HasValue ? EstimateMonthly(result.Premium.Value) : 0m;
             return View("Result", result);
+        }
+
+        private decimal EstimateMonthly(decimal annual)
+        {
+            return System.Math.Round(annual * 1.125m / 12m, 2);
         }
     }
 }
