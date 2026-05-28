@@ -50,6 +50,7 @@ namespace Harbour.Domain
 
             decimal p = b * r;
             if (q.PaymentFrequency == "Monthly") p = p * 1.125m;
+            if (p < 250m) p = 250m;
             return Math.Round(p, 2);
         }
     }
