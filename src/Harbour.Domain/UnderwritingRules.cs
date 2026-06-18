@@ -13,6 +13,7 @@ namespace Harbour.Domain
             if (q.ClaimsLast5Years > 3) return UnderwritingDecision.Decline;
             if (q.ConvictionPoints >= 9 || q.ClaimsLast5Years == 3) return UnderwritingDecision.Refer;
             if (q.DriverAge < 21 && q.VehicleGroup > 30) return UnderwritingDecision.Refer;
+            if (PostcodeHelper.Area(q.Postcode) == "") return UnderwritingDecision.Refer;
             return UnderwritingDecision.Accept;
         }
     }
