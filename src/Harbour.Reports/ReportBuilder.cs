@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using Harbour.Data;
 using Harbour.Data.Entities;
+using Newtonsoft.Json;
 
 namespace Harbour.Reports
 {
@@ -28,6 +29,18 @@ namespace Harbour.Reports
                 sb.AppendLine(m.Key + "," + counts[m.Key] + "," + m.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture));
             }
             return sb.ToString();
+        }
+
+        public string MonthlyPremiumJson(List<Policy> policies)
+        {
+            var rows = new List<object>();
+            foreach (var line in MonthlyPremiumCsv(policies).Split('\n'))
+            {
+                var f = line.Trim().Split(',');
+                if (f.Length != 3 || f[0] == "Month") continue;
+                rows.Add(new { month = f[0], policies = int.Parse(f[1]), premium = decimal.Parse(f[2], System.Globalization.CultureInfo.InvariantCulture) });
+            }
+            return JsonConvert.SerializeObject(rows);
         }
 
         public string Generate()
