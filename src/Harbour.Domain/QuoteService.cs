@@ -19,6 +19,7 @@ namespace Harbour.Domain
             var result = new QuoteResult { Decision = decision };
             if (decision == UnderwritingDecision.Decline)
             {
+                Logger.Log("Declined quote for " + request.Postcode);
                 return result;
             }
 
@@ -47,6 +48,7 @@ namespace Harbour.Domain
             _repo.Save(quote);
             result.QuoteId = quote.Id;
             result.Premium = premium;
+            Logger.Log("Quote " + quote.Id + " " + quote.Status + " " + premium);
             return result;
         }
 
