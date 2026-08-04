@@ -12,6 +12,7 @@ namespace Harbour.Domain
             if (claimMade) return 0m;
             if (used <= 14) return premium;
             decimal refund = premium * (totalDays - used) / totalDays;
+            refund = refund - 25m;
             if (refund < 0m) refund = 0m;
             return Math.Round(refund, 2);
         }
