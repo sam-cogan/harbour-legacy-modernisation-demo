@@ -38,7 +38,8 @@ namespace Harbour.Domain
                 case 1: d = 0.1m; break;
                 case 2: d = 0.2m; break;
                 case 3: d = 0.3m; break;
-                default: d = 0.4m; break;
+                case 4: d = 0.35m; break;
+                default: d = 0.45m; break;
             }
             r = r * (1m - d);
 
