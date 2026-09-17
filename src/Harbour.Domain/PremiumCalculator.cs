@@ -20,7 +20,7 @@ namespace Harbour.Domain
             else if (q.DriverAge >= 70) r = 1.2m;
 
             string area = PostcodeHelper.Area(q.Postcode);
-            if (area == "BT") r = r * 0.9m;
+            if (area == "BT") r = r * 0.92m;
             else if (area == "G" || area == "L") r = r * 1.18m;
             else if (area == "M") r = r * 1.12m;
             else if (Array.IndexOf(london, area) >= 0) r = r * 1.25m;
