@@ -3,14 +3,25 @@ using Harbour.Common;
 using Harbour.Data;
 using Harbour.Data.Entities;
 using Harbour.Domain.Models;
+using Harbour.Domain.Pricing;
 
 namespace Harbour.Domain
 {
     public class QuoteService
     {
         private readonly QuoteRepository _repo = new QuoteRepository();
-        private readonly PremiumCalculator _calc = new PremiumCalculator();
+        private readonly IPremiumCalculator _calc;
         private readonly UnderwritingRules _rules = new UnderwritingRules();
+
+        public QuoteService() : this(PremiumCalculatorFactory.Create())
+        {
+        }
+
+        public QuoteService(IPremiumCalculator calculator)
+        {
+            Guard.NotNull(calculator, "calculator");
+            _calc = calculator;
+        }
 
         public QuoteResult CreateQuote(QuoteRequest request)
         {

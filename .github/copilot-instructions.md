@@ -25,3 +25,4 @@
 - Cite applicable rule IDs from `docs/business-rules.md` when changing business logic.
 - Do not add new static state.
 - Do not silently replace the archive format or persistence semantics during refactoring.
+- Pricing changes go through `IPremiumCalculator` (`src/Harbour.Domain/Pricing`). Run `PremiumCalculatorContract` against every implementation before changing `Harbour:PremiumCalculator`.

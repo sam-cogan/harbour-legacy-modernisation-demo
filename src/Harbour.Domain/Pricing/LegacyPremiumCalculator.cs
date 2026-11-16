@@ -2,9 +2,9 @@ using System;
 using Harbour.Common;
 using Harbour.Domain.Models;
 
-namespace Harbour.Domain
+namespace Harbour.Domain.Pricing
 {
-    public class PremiumCalculator
+    public class LegacyPremiumCalculator : IPremiumCalculator
     {
         static string[] london = new string[] { "E", "N", "NW", "SE", "SW", "W", "EC", "WC" };
 

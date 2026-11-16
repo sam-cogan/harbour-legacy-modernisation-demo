@@ -1,13 +1,14 @@
 using System.Collections.Generic;
-using Harbour.Domain;
+using Harbour.Domain.Pricing;
 using Harbour.Domain.Models;
 using NUnit.Framework;
 
 namespace Harbour.CharacterisationTests
 {
-    [TestFixture]
-    public class PremiumCalculatorCharacterisationTests
+    public abstract class PremiumCalculatorContract
     {
+        protected abstract IPremiumCalculator CreateCalculator();
+
         private static TestCaseData Case(string name, int age, string postcode, int group, int miles,
             int excess, int ncd, int claims, int points, string frequency, decimal expected)
         {
@@ -75,7 +76,7 @@ namespace Harbour.CharacterisationTests
         [TestCaseSource(nameof(Cases))]
         public void Premium_matches_recorded_behaviour(QuoteRequest request, decimal expected)
         {
-            var actual = new PremiumCalculator().Calculate(request);
+            var actual = CreateCalculator().Calculate(request);
             Assert.That(actual, Is.EqualTo(expected));
         }
     }
