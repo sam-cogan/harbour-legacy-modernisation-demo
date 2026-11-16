@@ -31,5 +31,14 @@ namespace Harbour.CharacterisationTests
             Assert.That(copy.Status, Is.EqualTo("Bound"));
             Assert.That(copy.TakenOn, Is.EqualTo(new DateTime(2026, 11, 16, 9, 30, 0)));
         }
+
+        [Test]
+        public void Payload_that_is_not_json_is_rejected_with_a_clear_error()
+        {
+            var legacyPayload = new byte[] { 0x00, 0x01, 0x00, 0x00, 0x00 };
+
+            Assert.That(() => SnapshotSerializer.Deserialize(legacyPayload),
+                Throws.TypeOf<NotSupportedException>().With.Message.Contains("BinaryFormatter"));
+        }
     }
 }

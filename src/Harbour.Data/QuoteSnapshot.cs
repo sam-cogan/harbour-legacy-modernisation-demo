@@ -2,7 +2,6 @@ using System;
 
 namespace Harbour.Data
 {
-    [Serializable]
     public class QuoteSnapshot
     {
         public int QuoteId { get; set; }

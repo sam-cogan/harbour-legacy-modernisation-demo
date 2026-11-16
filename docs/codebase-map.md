@@ -114,3 +114,7 @@ flowchart LR
     Tests --> Data
     Tests --> Domain
 ```
+
+## Changes since this map was written
+
+- **Demo 3:** all projects upgraded from .NET 8 to .NET 10. `SnapshotSerializer` uses System.Text.Json instead of BinaryFormatter and rejects old binary payloads with a clear error. Newtonsoft.Json 13.0.4, EF Core 10. `EnableUnsafeBinaryFormatterSerialization` removed. 65 tests.

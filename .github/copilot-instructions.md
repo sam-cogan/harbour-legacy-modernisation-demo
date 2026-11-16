@@ -1,9 +1,9 @@
 # Repository guidance
 
-- `HarbourMotor.sln` contains six projects targeting .NET 8.
+- `HarbourMotor.sln` contains six projects targeting .NET 10 (upgraded from .NET 8).
 - `src/Harbour.Web`: ASP.NET Core MVC/API, Program + Startup hosting, Razor views.
 - `src/Harbour.Domain`: pricing, underwriting, quotes, policies and refunds.
-- `src/Harbour.Data`: EF Core SQLite, entities, repository and binary quote archives.
+- `src/Harbour.Data`: EF Core SQLite, entities, repository and JSON quote archives (BinaryFormatter removed).
 - `src/Harbour.Common`: configuration, clock, request state and shared helpers.
 - `src/Harbour.Reports`: monthly CSV/JSON reporting.
 - `tests/Harbour.CharacterisationTests`: NUnit behaviour-pinning tests.
