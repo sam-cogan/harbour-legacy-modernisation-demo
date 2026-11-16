@@ -1,0 +1,18 @@
+---
+description: Rank modernisation candidates by change frequency and coupling and propose a first slice
+agent: agent
+---
+Rank the classes in `src/` as candidates for a seam: a place where behaviour can be swapped without editing the code that uses it.
+
+Gather the evidence yourself:
+1. Change frequency: run `git log --since="12 months ago" --name-only --pretty=format: -- src` and count changes per file.
+2. Coupling: read project references and `using` directives. Note static state (`AppConfig`, `RequestContext`, `Clock`), and classes that create their own dependencies with `new`.
+3. Safety: what `tests/` already pins down.
+
+Write `docs/modernisation-seams.md` containing:
+- A table: candidate, changes in 12 months, coupling notes, existing tests, risk (Low/Medium/High).
+- Quadrant placement: frequent and complex, frequent and simple, stable and complex, stable and simple.
+- A recommended first slice: the interface that would form the seam, and why it is the safest valuable step.
+- What must be true before the slice is changed (tests that must pass).
+
+Do not change source files. State any assumption you could not verify.
