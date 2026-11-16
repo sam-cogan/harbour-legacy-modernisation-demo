@@ -2,13 +2,24 @@ using System;
 using Harbour.Common;
 using Harbour.Data;
 using Harbour.Data.Entities;
+using Harbour.Domain.Refunds;
 
 namespace Harbour.Domain
 {
     public class PolicyService
     {
         private readonly QuoteRepository _repo = new QuoteRepository();
-        private readonly RefundCalculator _refunds = new RefundCalculator();
+        private readonly IRefundCalculator _refunds;
+
+        public PolicyService() : this(RefundCalculatorFactory.Create())
+        {
+        }
+
+        public PolicyService(IRefundCalculator refunds)
+        {
+            Guard.NotNull(refunds, nameof(refunds));
+            _refunds = refunds;
+        }
 
         public Policy Bind(int quoteId)
         {

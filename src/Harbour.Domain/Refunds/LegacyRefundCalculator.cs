@@ -1,8 +1,8 @@
 using System;
 
-namespace Harbour.Domain
+namespace Harbour.Domain.Refunds
 {
-    public class RefundCalculator
+    public class LegacyRefundCalculator : IRefundCalculator
     {
         public decimal Calculate(decimal premium, DateTime start, DateTime end, DateTime cancelOn, bool claimMade)
         {

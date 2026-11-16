@@ -119,3 +119,4 @@ flowchart LR
 
 - **Demo 3:** all projects upgraded from .NET 8 to .NET 10. `SnapshotSerializer` uses System.Text.Json instead of BinaryFormatter and rejects old binary payloads with a clear error. Newtonsoft.Json 13.0.4, EF Core 10. `EnableUnsafeBinaryFormatterSerialization` removed. 65 tests.
 - **Demo 4:** `PremiumCalculator` is now `Pricing/LegacyPremiumCalculator` behind `IPremiumCalculator`, with `RatingTablePremiumCalculator` and `ParallelRunPremiumCalculator`, selected by `Harbour:PremiumCalculator` (`Legacy`, `Parallel`, `New`). `QuoteService` takes the interface. 145 tests.
+- **Demo 5:** `RefundCalculator` moved behind `IRefundCalculator` with the same pattern (`Refunds/`, `Harbour:RefundCalculator`), using the `introduce-seam-with-parallel-run` skill. 163 tests.

@@ -1,13 +1,14 @@
 using System;
 using System.Collections.Generic;
-using Harbour.Domain;
+using Harbour.Domain.Refunds;
 using NUnit.Framework;
 
 namespace Harbour.CharacterisationTests
 {
-    [TestFixture]
-    public class RefundCalculatorCharacterisationTests
+    public abstract class RefundCalculatorContract
     {
+        protected abstract IRefundCalculator CreateRefundCalculator();
+
         private static TestCaseData Case(string name, decimal premium, DateTime start, DateTime end,
             DateTime cancelOn, bool claimMade, decimal expected)
         {
@@ -33,7 +34,7 @@ namespace Harbour.CharacterisationTests
         public void Refund_matches_recorded_behaviour(decimal premium, DateTime start, DateTime end,
             DateTime cancelOn, bool claimMade, decimal expected)
         {
-            var actual = new RefundCalculator().Calculate(premium, start, end, cancelOn, claimMade);
+            var actual = CreateRefundCalculator().Calculate(premium, start, end, cancelOn, claimMade);
             Assert.That(actual, Is.EqualTo(expected));
         }
     }
