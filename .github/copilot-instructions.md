@@ -23,6 +23,5 @@
 - Preserve behaviour while restructuring, including rounding and divergent pricing paths.
 - Never edit an expected test value just to make a test pass.
 - Cite applicable rule IDs from `docs/business-rules.md` when changing business logic.
-- That rules document is not present yet; do not invent rule IDs.
 - Do not add new static state.
 - Do not silently replace the archive format or persistence semantics during refactoring.
