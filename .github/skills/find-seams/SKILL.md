@@ -12,8 +12,10 @@ Gather the evidence yourself:
 
 Write `docs/modernisation-seams.md` containing:
 - A table: candidate, changes in 12 months, coupling notes, existing tests, risk (Low/Medium/High).
-- Quadrant placement: frequent and complex, frequent and simple, stable and complex, stable and simple.
+- Quadrant placement: frequent and complex, frequent and simple, stable and complex, stable and simple. Draw it as a Mermaid `quadrantChart` (x-axis complexity and coupling, y-axis change frequency, one point per candidate, values between 0 and 1). Follow the `mermaid-diagrams` skill and run its validator on the file.
 - A recommended first slice: the interface that would form the seam, and why it is the safest valuable step.
 - What must be true before the slice is changed (tests that must pass).
 
 Do not change source files. State any assumption you could not verify.
+
+**Reply in chat with at most five lines**: the file written, the recommended first slice and why, in one sentence each. Do not repeat the file contents in chat.

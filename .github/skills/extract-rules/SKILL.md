@@ -16,3 +16,5 @@ For every rule produce:
 Also list code that is never called, and logic that appears in more than one place with any differences between the copies (search the whole `src/` folder, including controllers).
 
 Write the result to `docs/business-rules.md`. Do not change any source file.
+
+**Reply in chat with at most five lines**: the file written, the number of rules per area, and the three most important questions for the domain owner. Do not repeat the file contents in chat.
