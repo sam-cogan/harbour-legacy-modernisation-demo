@@ -17,7 +17,7 @@ Runs entirely on macOS (also Linux and Windows) with VS Code and Copilot CLI aga
 | `src/Harbour.Reports` | Monthly premium report (CSV and JSON, Newtonsoft.Json 12.0.1) |
 | `src/Harbour.Web` | ASP.NET Core MVC application and `api/quotes` endpoints |
 | `tests/Harbour.CharacterisationTests` | NUnit tests pinning current behaviour (64 at `main`) |
-| `.github/skills/` | `/trace-flow`, `/extract-rules`, `/find-seams` (agent skills; VS Code, Copilot CLI and Copilot app) |
+| `.github/skills/` | `/map-codebase`, `/trace-flow`, `/extract-rules`, `/find-seams` (write Markdown under `docs/`), `mermaid-diagrams` (rules plus a validator) |
 | `scripts/` | `setup-mac.sh`, `dotnet-env.sh`, `run.sh`, `smoke.sh`, `churn.sh` |
 
 `main` contains no generated documentation and no `.github/copilot-instructions.md`. The demos create them.
@@ -36,12 +36,14 @@ scripts/smoke.sh                # in a second terminal: quote, bind, cancel
 
 | Ref | State |
 |---|---|
-| `main` / `demo-start` (tag) | .NET 8 baseline. Start Demo 1 and Demo 2 here. |
-| `demo3-start` (tag) | .NET 8 code plus the Demo 1 and Demo 2 documents. Start Demo 3 here. |
+| `main` / `demo-start` (tag) | .NET 8 baseline. Live runs of Demo 1 and Demo 2 start here. |
+| `prerun/demo1` (branch) | Baseline + output of `/map-codebase`, `/trace-flow`, `/extract-rules`, produced by the skills. Present Demo 1 from here. |
+| `prerun/demo2` (branch) | `prerun/demo1` + output of `/find-seams`. Present Demo 2 from here. |
+| `demo3-start` (tag) | Same as `prerun/demo2`. Start Demo 3 here. |
 | `demo4-start` (tag) | Upgraded to .NET 10. Start Demo 4 here. |
 | `demo5-start` (tag) | `IPremiumCalculator` seam in place. Start Demo 5 here. |
 | `solutions` (branch) | One commit per demo showing a finished outcome. |
-| `solution-1` … `solution-5` (tags) | Finished state of each demo. Fallback if a live demo misbehaves. |
+| `solution-1` … `solution-5` (tags) | Finished state of each demo (1 and 2 equal the pre-run branches). Fallback if a live demo misbehaves. |
 
 ## Verification status
 

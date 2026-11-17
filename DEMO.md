@@ -4,8 +4,8 @@ Five demos, about 27 minutes of the 50-minute session. Everything runs on a Mac.
 
 | Demo | Minutes | Start from | Shows | Fallback |
 |---|---|---|---|---|
-| 1 Map an unfamiliar codebase | 6 | `demo-start` | Flow trace, rule extraction with citations, findings stored in the repo | `solution-1` |
-| 2 Rank seams with a skill | 4 | `demo-start` (continue Demo 1 branch) | Churn × coupling ranking, proposed first slice | `solution-2` |
+| 1 Map an unfamiliar codebase | 6 | `prerun/demo1` (live run from `demo-start`) | Flow trace, rule extraction with citations, findings stored in the repo | `prerun/demo1` |
+| 2 Rank seams with a skill | 4 | `prerun/demo2` (live run in parallel) | Churn × coupling ranking, proposed first slice | `prerun/demo2` |
 | 3 Upgrade .NET 8 to .NET 10 | 8 | `demo3-start` | `@upgrade`: assessment, plan, tasks; tests catch the `BinaryFormatter` removal | `solution-3` |
 | 4 Replace a capability behind a seam | 5 | `demo4-start` | `IPremiumCalculator`, new implementation, tests on both, setting, parallel run | `solution-4` |
 | 5 Turn the pattern into a skill | 4 (optional) | `demo5-start` | Commit → skill → `RefundCalculator` | `solution-5` |
@@ -25,20 +25,24 @@ Deck sections: 01 Understanding the codebase (Demo 1), 02 Finding the seams (Dem
    source scripts/dotnet-env.sh     # prints the SDK version, 10.0.x
    ```
    Start VS Code from that terminal (`code .`) so its terminals and extensions use the same `dotnet`.
-2. **VS Code** with the **GitHub Copilot**, **C# Dev Kit** and **GitHub Copilot upgrade** extensions (Extensions view, search *GitHub Copilot upgrade*). A Markdown Mermaid preview extension is useful for Demo 1.
+2. **VS Code** with the **GitHub Copilot**, **C# Dev Kit** and **GitHub Copilot upgrade** extensions (Extensions view, search *GitHub Copilot upgrade*). **Markdown Preview Mermaid Support** (`bierner.markdown-mermaid`) so Markdown preview renders the diagrams.
 3. **GitHub Copilot CLI**, signed in. For the upgrade agent in the CLI:
    ```console
    /plugin marketplace add microsoft/upgrade-agent-plugins
    /plugin install upgrade-agent@upgrade-agent-plugins
    ```
 4. `sqlite3` (preinstalled on macOS) to show the archive table in Demo 3.
-5. Clone and fetch tags:
+5. **Node.js 18+** for the Mermaid validator. Warm it once (downloads the Mermaid CLI and a headless browser, about a minute):
+   ```bash
+   git show prerun/demo1:docs/flows/quote-flow.md > /tmp/q.md && .github/skills/mermaid-diagrams/scripts/validate.sh /tmp/q.md
+   ```
+6. Clone and fetch tags:
    ```bash
    git clone <repo-url> harbour-legacy-modernisation-demo
    cd harbour-legacy-modernisation-demo
    git fetch --all --tags
    ```
-6. Copilot licence with the models you plan to use. Use one model for the whole session so results are comparable.
+7. Copilot licence with the models you plan to use. Use one model for the whole session so results are comparable.
 
 Agent installation steps: Microsoft Learn, *Install GitHub Copilot upgrade*.
 
@@ -66,66 +70,88 @@ Agent installation steps: Microsoft Learn, *Install GitHub Copilot upgrade*.
 4. Copilot tooling:
    - VS Code chat: `@upgrade` responds, or the Agent picker lists **Upgrade**.
    - Copilot CLI: `/agent` lists `upgrade-agent`.
-   - VS Code chat (Copilot harness) and Copilot CLI: typing `/` lists `trace-flow`, `extract-rules`, `find-seams`. In VS Code, **Chat: Open Customizations → Skills** shows them under Workspace. A skill whose `name` does not match its folder name is not loaded and shows no error.
-5. **Record Demo 3 once** as a fallback. Upgrade runs are slow and vary.
-6. Close everything except VS Code and one terminal. Turn off notifications.
+   - VS Code chat (Copilot harness) and Copilot CLI: typing `/` lists `map-codebase`, `trace-flow`, `extract-rules`, `find-seams`. In VS Code, **Chat: Open Customizations → Skills** shows them under Workspace. A skill whose `name` does not match its folder name is not loaded and shows no error.
+5. Create the live worktree (section 3) and start `copilot` in it once, so the first-run prompts are out of the way.
+6. **Record Demo 3 once** as a fallback. Upgrade runs are slow and vary.
+7. Close everything except VS Code and the two terminals. Turn off notifications.
 
-## 3. Conventions
+## 3. Pre-run branches and live runs
 
-- One throwaway branch per demo, for example `git switch -c demo1-live demo-start`.
-- `/trace-flow`, `/extract-rules` and `/find-seams` are skills in `.github/skills/`. They work the same in VS Code Copilot Chat and Copilot CLI. Type the value after the command, for example `/extract-rules src/Harbour.Domain`; there is no input pop-up. Each has `disable-model-invocation: true`, so it runs only when typed.
+The Demo 1 and Demo 2 skills take 1 to 3 minutes each. Present from branches where they have already been run, and start the same skill live in a second working copy so the audience sees it working.
+
+| Branch | Contents | Commits |
+|---|---|---|
+| `prerun/demo1` | `demo-start` + output of `/map-codebase`, `/trace-flow a customer submits the quote form and a quote is stored`, `/extract-rules` | one commit per skill, named after the command |
+| `prerun/demo2` | `prerun/demo1` + output of `/find-seams` | one commit |
+
+The pre-run files were produced by the skills with Copilot CLI, not written by hand. `git log --oneline main..prerun/demo2` shows each run.
+
+Set up the live working copy once:
+
+```bash
+git worktree add ../harbour-live demo-start
+cd ../harbour-live && source scripts/dotnet-env.sh && copilot
+```
+
+Reset it between rehearsals: `git -C ../harbour-live reset --hard demo-start && git -C ../harbour-live clean -fd`.
+
+To re-run the pre-runs (for example after changing a skill):
+
+```bash
+git switch -C prerun/demo1 main
+copilot -p "/map-codebase" --allow-all-tools --no-ask-user -s && git add -A && git commit -m "Pre-run: /map-codebase"
+copilot -p "/trace-flow a customer submits the quote form and a quote is stored" --allow-all-tools --no-ask-user -s && git add -A && git commit -m "Pre-run: /trace-flow"
+copilot -p "/extract-rules" --allow-all-tools --no-ask-user -s && git add -A && git commit -m "Pre-run: /extract-rules"
+git switch -C prerun/demo2
+copilot -p "/find-seams" --allow-all-tools --no-ask-user -s && git add -A && git commit -m "Pre-run: /find-seams"
+```
+
+## 4. Conventions
+
+- Skills in `.github/skills/`: `/map-codebase`, `/trace-flow`, `/extract-rules`, `/find-seams` write Markdown files under `docs/` and reply in chat with at most five lines. `mermaid-diagrams` is loaded automatically whenever a diagram is written; it includes `scripts/validate.sh`, which renders every Mermaid block with the Mermaid CLI and fails on a parse error.
+- Skills work the same in VS Code Copilot Chat and Copilot CLI. Type the value after the command; there is no input pop-up. The four command skills have `disable-model-invocation: true`, so they run only when typed.
 - VS Code: use a **Copilot** harness session. The Local harness, which ran the old `.prompt.md` files, is deprecated and removed by February 2027.
-- Rule IDs (`BR-PR-01`) come from `docs/business-rules.md`, created in Demo 1.
-- Reset a demo (destroys uncommitted work on that branch):
-  ```bash
-  git reset --hard <start-tag> && git clean -fd
-  ```
+- Rule IDs (`BR-PR-01`) come from `docs/business-rules.md`.
+- One throwaway branch per later demo, for example `git switch -c demo4-live demo4-start`. Reset: `git reset --hard <start-tag> && git clean -fd`.
 
 ---
 
 ## Demo 1: Map an unfamiliar codebase (6 min)
 
-**Start:** `git switch -c demo1-live demo-start`. Open the folder in VS Code. Copilot Chat in **Agent** mode. Do not open any source file first.
+**Start:** VS Code on `prerun/demo1` (pre-run results). Copilot CLI in a terminal on the `live` worktree at `demo-start` (see section 3).
 
 **Message:** Copilot can orient in an unfamiliar solution in minutes. Every claim carries a file and line, and every claim is a hypothesis until confirmed.
 
-1. **Orientation (1 min).** Paste:
-   > Describe the structure of this solution: each project and what it is for, how the projects reference each other, the entry points, and where data is stored. Read the project files and code. Cite file paths. Do not change any file.
+Measured run times with Copilot CLI: `/map-codebase` about 1.5 to 2.5 minutes, `/trace-flow` about 1 minute, `/extract-rules` about 2.5 minutes.
 
-   Expect: six projects, MVC and `api/quotes` entry points, EF Core with a SQLite file, `Program` + `Startup` hosting.
+1. **Start the skills live (30 s).** In the `live` terminal, open Copilot CLI and type `/map-codebase`. Show the skill file `.github/skills/map-codebase/SKILL.md` in VS Code while it starts: the instructions, the output file, the five-line reply rule. Leave it running.
 
-2. **Trace a flow (2 min).** Type:
-   ```
-   /trace-flow a customer submits the quote form and a quote is stored
-   ```
+2. **Codebase map (1.5 min).** In VS Code (`prerun/demo1`), open `docs/codebase-map.md` in Markdown preview. Point out:
+   - the projects table and the reference diagram,
+   - static state: `RequestContext.CurrentUser` is a static field shared by all requests,
+   - duplicated pricing in `QuoteApiController`,
+   - `.github/copilot-instructions.md`, which the skill also wrote. Every later session starts with it.
 
-   Expect `docs/diagrams/quote-flow.mmd` and a step list with citations. Open the Mermaid preview. Point out: middleware writes `RequestContext.CurrentUser` (a static field shared by all requests) → `new QuoteService()` → `UnderwritingRules` → `PremiumCalculator` → cap from static `AppConfig` → `QuoteRepository.Save` with `Clock.Now()`.
+3. **Trace a flow (1.5 min).** Show the command that produced it: `/trace-flow a customer submits the quote form and a quote is stored`. Open `docs/flows/quote-flow.md` in Markdown preview: the sequence diagram, the numbered steps with citations, the static-state table. The diagram was checked by the `mermaid-diagrams` skill's validator before the skill finished.
 
-3. **Extract business rules (2 min).** Type `/extract-rules` (defaults to `src/Harbour.Domain`).
-
-   Expect `docs/business-rules.md` with rule IDs, citations, status `Unconfirmed` and questions. Scroll to:
+4. **Business rules (1.5 min).** Show `/extract-rules`. Open `docs/business-rules.md`. Scroll to:
    - BT postcodes discounted × 0.92. Why?
    - No-claims discount applies even with claims.
    - Banker's rounding: 436.725 becomes 436.72.
-   - `QuoteApiController.Indicative` duplicates pricing and differs (BT × 0.90, no London loading, age 75 treated as 70, no mileage or excess). Brokers and comparison sites see different prices from the website.
+   - Indicative (API) pricing differs from the main calculator: brokers and comparison sites see different prices from the website.
+   - The pre-run also found that the monthly estimate adds the 12.5% loading again on a premium that already includes it. Nobody planted that on purpose; it is a real defect in the sample.
 
-4. **Verify one claim (30 s).** Click the citation `PremiumCalculator.cs:23`; it lands on the BT line. Ask:
-   > Which of these rules are already pinned by a test in tests/? List the rule IDs and the test names.
+5. **Verify one claim (30 s).** Click a citation, for example `src/Harbour.Domain/PremiumCalculator.cs:23`; it lands on the BT line.
 
-5. **Persist (30 s).** Paste:
-   > Create docs/codebase-map.md from what you found (projects, entry points, data stores, static state, duplication, test coverage). Create .github/copilot-instructions.md with the project layout, commands (source scripts/dotnet-env.sh, dotnet test, scripts/run.sh), and rules for changes: small changes, do not change behaviour while restructuring, cite rule IDs. Keep each file short.
+6. **Back to the live run (30 s).** Switch to the `live` terminal. `/map-codebase` has finished or is close. Compare its five-line reply with the pre-run. The wording differs between runs; the findings should not.
 
-**Checks:** `git status` shows only new files under `docs/` and `.github/`.
-
-**If it goes wrong:** stop after step 3 and use `git checkout solution-1 -- docs .github/copilot-instructions.md`. If a citation is wrong, use it: that is why citations are checked.
-
-**Reset:** `git reset --hard demo-start && git clean -fd`.
+**If it goes wrong:** the pre-run branch is the demo. The live run is optional colour.
 
 ---
 
 ## Demo 2: Rank seams with a skill (4 min)
 
-**Start:** continue on `demo1-live`, or `git switch -c demo2-live demo-start`.
+**Start:** VS Code: `git switch prerun/demo2`. Live terminal: type `/find-seams` (about 1.5 minutes).
 
 **Message:** choose where to cut with evidence from git history, coupling and tests.
 
@@ -135,18 +161,14 @@ Agent installation steps: Microsoft Learn, *Install GitHub Copilot upgrade*.
    ```
    Top rows: `PremiumCalculator.cs` 8, `QuoteService.cs` 4, `UnderwritingRules.cs` 3, `RefundCalculator.cs` 3.
 
-2. **Run the skill (2 min).** `/find-seams`.
+2. **The ranking (2 min).** Open `docs/modernisation-seams.md` in Markdown preview: candidate table, quadrant chart, first slice `IPremiumCalculator`, the "must be true before" list. Check the change counts against the `churn.sh` output.
 
-   Expect `docs/modernisation-seams.md`: candidate table, quadrants, first slice `IPremiumCalculator`, "must be true before" list, and `RefundCalculator` as the next candidate.
+3. **Challenge it (1 min).** In Copilot Chat on `prerun/demo2` (short answer, about 20 seconds):
+   > Why not start with QuoteService? It has the most problems. Answer in three lines.
 
-3. **Challenge it (1 min).**
-   > Why not start with QuoteService? It has the most problems.
+   Expect: no tests and hidden dependencies (`AppConfig`, `RequestContext`, `Clock`, `new QuoteRepository()`), so it needs tests and seams before it can be changed safely.
 
-   Expect: no tests, four hidden dependencies (`AppConfig`, `RequestContext`, `Clock`, `new QuoteRepository()`), so it needs tests and seams before it can be changed safely.
-
-**If it goes wrong:** a different ranking is fine if it is justified by churn and tests. Fallback: `git checkout solution-2 -- docs/modernisation-seams.md`.
-
-**Reset:** `git reset --hard demo-start && git clean -fd`.
+4. **Back to the live run (30 s).** Compare the live `/find-seams` reply with the pre-run.
 
 ---
 
@@ -265,7 +287,7 @@ Agent installation steps: Microsoft Learn, *Install GitHub Copilot upgrade*.
 
 ---
 
-## 4. Known quirks in the sample (do not fix; they are the content)
+## 5. Known quirks in the sample (do not fix; they are the content)
 
 | Quirk | Where | Rule |
 |---|---|---|
@@ -280,7 +302,7 @@ Agent installation steps: Microsoft Learn, *Install GitHub Copilot upgrade*.
 | Newtonsoft.Json 12.0.1 with a known vulnerability | `Harbour.Reports` | |
 | Unused code | `OldCalculate`, `Legacy/*` | |
 
-## 5. Troubleshooting
+## 6. Troubleshooting
 
 | Symptom | Fix |
 |---|---|
@@ -288,6 +310,7 @@ Agent installation steps: Microsoft Learn, *Install GitHub Copilot upgrade*.
 | `dotnet --version` shows the Homebrew SDK | `source scripts/dotnet-env.sh` was not run in this terminal, or VS Code was not started from it. |
 | `NU1903 Newtonsoft.Json` warning | Expected on .NET 8. Removed by the upgrade. |
 | Port 5080 in use | `lsof -ti tcp:5080` then `kill <pid>`. |
+| Diagram does not render in Markdown preview | Install `bierner.markdown-mermaid`. Run `.github/skills/mermaid-diagrams/scripts/validate.sh <file>`; it prints the failing line. |
 | `/trace-flow` or another skill missing from the `/` menu | Check `.github/skills/<name>/SKILL.md` exists, `name` matches the folder, and VS Code is in a Copilot harness session. Start a new session after adding skills. |
 | `@upgrade` not recognised | Install the **GitHub Copilot upgrade** extension or the CLI plugin; restart the editor. |
 | Old quotes after a demo | Delete `src/Harbour.Web/harbour.db`. |
