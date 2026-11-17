@@ -31,11 +31,11 @@ namespace Harbour.Domain.Pricing
                 if (actual != expected)
                 {
                     Interlocked.Increment(ref _mismatches);
-                    Logger.Log($"Premium mismatch: primary {expected}, candidate {actual}");
+                    Logger.Log($"Premium mismatch: primary {expected:0.00}, candidate {actual:0.00}");
                 }
                 else
                 {
-                    Logger.Log($"Premium match: primary {expected}, candidate {actual}");
+                    Logger.Log($"Premium match: primary {expected:0.00}, candidate {actual:0.00}");
                 }
             }
             catch (Exception ex)
