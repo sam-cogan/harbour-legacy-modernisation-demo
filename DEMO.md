@@ -229,9 +229,9 @@ Start a new Copilot Chat session.
 4. Optional, live (1 min): run it in `Parallel` without editing the file, using an environment variable:
    ```bash
    Harbour__PremiumCalculator=Parallel scripts/run.sh     # terminal 1, wait for "Now listening"
-   scripts/smoke.sh                                       # terminal 2: £425.00 quote, no mismatch lines in terminal 1
+   scripts/smoke.sh                                       # terminal 2
    ```
-   No mismatch lines is the result: the new calculator agreed. Ctrl+C to stop.
+   Terminal 1 shows `Premium calculator: ParallelRunPremiumCalculator`, then `Premium match: primary 425.00, candidate 425.00` before `Quote 1 Quoted 425.00`. `match` is the result: the new calculator agreed. A difference would log `Premium mismatch` and the customer would still get the primary (legacy) price. Ctrl+C to stop.
 
 ---
 

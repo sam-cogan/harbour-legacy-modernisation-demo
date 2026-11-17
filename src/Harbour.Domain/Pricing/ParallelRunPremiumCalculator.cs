@@ -33,6 +33,10 @@ namespace Harbour.Domain.Pricing
                     Interlocked.Increment(ref _mismatches);
                     Logger.Log($"Premium mismatch: primary {expected}, candidate {actual}");
                 }
+                else
+                {
+                    Logger.Log($"Premium match: primary {expected}, candidate {actual}");
+                }
             }
             catch (Exception ex)
             {
