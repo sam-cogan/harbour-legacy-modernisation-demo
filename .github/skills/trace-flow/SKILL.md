@@ -22,4 +22,7 @@ Write `docs/flows/<name>.md`, where `<name>` is a short kebab-case name for the 
 
 Run `.github/skills/mermaid-diagrams/scripts/validate.sh docs/flows/<name>.md` and fix the diagram until it passes.
 
+**Readable on a projector:** short sentences and tables. Put citations in a `Source` column or at the end of a line, at most two per row; do not write paragraphs of citations. Do not build, run or test the application unless the skill says so.
+Keep the file to about 80 lines.
+
 **Reply in chat with at most five lines**: the file written, whether the diagram validated, and the two most important observations. Do not repeat the file contents in chat.

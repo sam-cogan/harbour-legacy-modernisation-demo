@@ -18,4 +18,7 @@ Write `docs/modernisation-seams.md` containing:
 
 Do not change source files. State any assumption you could not verify.
 
+**Readable on a projector:** short sentences and tables. Put citations in a `Source` column or at the end of a line, at most two per row; do not write paragraphs of citations. Do not build, run or test the application unless the skill says so.
+Keep the file to about 80 lines.
+
 **Reply in chat with at most five lines**: the file written, the recommended first slice and why, in one sentence each. Do not repeat the file contents in chat.

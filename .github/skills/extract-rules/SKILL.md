@@ -17,4 +17,6 @@ Also list code that is never called, and logic that appears in more than one pla
 
 Write the result to `docs/business-rules.md`. Do not change any source file.
 
+**Readable on a projector:** short sentences and tables. Put citations in a `Source` column or at the end of a line, at most two per row; do not write paragraphs of citations. Do not build, run or test the application unless the skill says so.
+
 **Reply in chat with at most five lines**: the file written, the number of rules per area, and the three most important questions for the domain owner. Do not repeat the file contents in chat.
