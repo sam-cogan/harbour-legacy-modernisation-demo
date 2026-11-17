@@ -1,6 +1,7 @@
 ---
-description: Rank modernisation candidates by change frequency and coupling and propose a first slice
-agent: agent
+name: find-seams
+description: Rank classes as modernisation candidates using git change frequency, coupling and existing tests, and write docs/modernisation-seams.md with a recommended first slice. Use when asked where to start modernising or which seams to create.
+disable-model-invocation: true
 ---
 Rank the classes in `src/` as candidates for a seam: a place where behaviour can be swapped without editing the code that uses it.
 

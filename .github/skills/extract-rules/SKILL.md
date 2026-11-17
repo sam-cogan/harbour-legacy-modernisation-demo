@@ -1,8 +1,10 @@
 ---
-description: Extract business rules from code into plain English with citations and a confirmation status
-agent: agent
+name: extract-rules
+description: Extract business rules from C# code into docs/business-rules.md with rule IDs, plain-English rules, file:line citations and questions for the domain owner. Use when asked to document, extract or list business rules.
+argument-hint: "[folder to analyse, default src/Harbour.Domain]"
+disable-model-invocation: true
 ---
-Extract the business rules implemented in ${input:target:src/Harbour.Domain}.
+Extract the business rules implemented in the folder given after the command. If no folder is given, use `src/Harbour.Domain`.
 
 For every rule produce:
 - A rule ID in the form `BR-<AREA>-<NN>` (for example `BR-PR-01` for pricing).

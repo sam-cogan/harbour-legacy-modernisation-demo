@@ -17,7 +17,7 @@ Runs entirely on macOS (also Linux and Windows) with VS Code and Copilot CLI aga
 | `src/Harbour.Reports` | Monthly premium report (CSV and JSON, Newtonsoft.Json 12.0.1) |
 | `src/Harbour.Web` | ASP.NET Core MVC application and `api/quotes` endpoints |
 | `tests/Harbour.CharacterisationTests` | NUnit tests pinning current behaviour (64 at `main`) |
-| `.github/prompts/` | `/trace-flow`, `/extract-rules`, `/find-seams` (VS Code prompt files) |
+| `.github/skills/` | `/trace-flow`, `/extract-rules`, `/find-seams` (agent skills; VS Code, Copilot CLI and Copilot app) |
 | `scripts/` | `setup-mac.sh`, `dotnet-env.sh`, `run.sh`, `smoke.sh`, `churn.sh` |
 
 `main` contains no generated documentation and no `.github/copilot-instructions.md`. The demos create them.

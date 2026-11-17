@@ -5,7 +5,7 @@ Five demos, about 27 minutes of the 50-minute session. Everything runs on a Mac.
 | Demo | Minutes | Start from | Shows | Fallback |
 |---|---|---|---|---|
 | 1 Map an unfamiliar codebase | 6 | `demo-start` | Flow trace, rule extraction with citations, findings stored in the repo | `solution-1` |
-| 2 Rank seams with a prompt file | 4 | `demo-start` (continue Demo 1 branch) | Churn × coupling ranking, proposed first slice | `solution-2` |
+| 2 Rank seams with a skill | 4 | `demo-start` (continue Demo 1 branch) | Churn × coupling ranking, proposed first slice | `solution-2` |
 | 3 Upgrade .NET 8 to .NET 10 | 8 | `demo3-start` | `@upgrade`: assessment, plan, tasks; tests catch the `BinaryFormatter` removal | `solution-3` |
 | 4 Replace a capability behind a seam | 5 | `demo4-start` | `IPremiumCalculator`, new implementation, tests on both, setting, parallel run | `solution-4` |
 | 5 Turn the pattern into a skill | 4 (optional) | `demo5-start` | Commit → skill → `RefundCalculator` | `solution-5` |
@@ -66,14 +66,15 @@ Agent installation steps: Microsoft Learn, *Install GitHub Copilot upgrade*.
 4. Copilot tooling:
    - VS Code chat: `@upgrade` responds, or the Agent picker lists **Upgrade**.
    - Copilot CLI: `/agent` lists `upgrade-agent`.
-   - VS Code chat: typing `/` lists `trace-flow`, `extract-rules`, `find-seams`.
+   - VS Code chat (Copilot harness) and Copilot CLI: typing `/` lists `trace-flow`, `extract-rules`, `find-seams`. In VS Code, **Chat: Open Customizations → Skills** shows them under Workspace. A skill whose `name` does not match its folder name is not loaded and shows no error.
 5. **Record Demo 3 once** as a fallback. Upgrade runs are slow and vary.
 6. Close everything except VS Code and one terminal. Turn off notifications.
 
 ## 3. Conventions
 
 - One throwaway branch per demo, for example `git switch -c demo1-live demo-start`.
-- Prompt files run in **VS Code Copilot Chat** (`/trace-flow`). **Copilot CLI** does not run prompt files: open the file and paste its body.
+- `/trace-flow`, `/extract-rules` and `/find-seams` are skills in `.github/skills/`. They work the same in VS Code Copilot Chat and Copilot CLI. Type the value after the command, for example `/extract-rules src/Harbour.Domain`; there is no input pop-up. Each has `disable-model-invocation: true`, so it runs only when typed.
+- VS Code: use a **Copilot** harness session. The Local harness, which ran the old `.prompt.md` files, is deprecated and removed by February 2027.
 - Rule IDs (`BR-PR-01`) come from `docs/business-rules.md`, created in Demo 1.
 - Reset a demo (destroys uncommitted work on that branch):
   ```bash
@@ -93,11 +94,14 @@ Agent installation steps: Microsoft Learn, *Install GitHub Copilot upgrade*.
 
    Expect: six projects, MVC and `api/quotes` entry points, EF Core with a SQLite file, `Program` + `Startup` hosting.
 
-2. **Trace a flow (2 min).** `/trace-flow`, flow `a customer submits the quote form and a quote is stored`, diagram name `quote-flow`.
+2. **Trace a flow (2 min).** Type:
+   ```
+   /trace-flow a customer submits the quote form and a quote is stored
+   ```
 
    Expect `docs/diagrams/quote-flow.mmd` and a step list with citations. Open the Mermaid preview. Point out: middleware writes `RequestContext.CurrentUser` (a static field shared by all requests) → `new QuoteService()` → `UnderwritingRules` → `PremiumCalculator` → cap from static `AppConfig` → `QuoteRepository.Save` with `Clock.Now()`.
 
-3. **Extract business rules (2 min).** `/extract-rules`, target `src/Harbour.Domain`.
+3. **Extract business rules (2 min).** Type `/extract-rules` (defaults to `src/Harbour.Domain`).
 
    Expect `docs/business-rules.md` with rule IDs, citations, status `Unconfirmed` and questions. Scroll to:
    - BT postcodes discounted × 0.92. Why?
@@ -119,7 +123,7 @@ Agent installation steps: Microsoft Learn, *Install GitHub Copilot upgrade*.
 
 ---
 
-## Demo 2: Rank seams with a prompt file (4 min)
+## Demo 2: Rank seams with a skill (4 min)
 
 **Start:** continue on `demo1-live`, or `git switch -c demo2-live demo-start`.
 
@@ -131,7 +135,7 @@ Agent installation steps: Microsoft Learn, *Install GitHub Copilot upgrade*.
    ```
    Top rows: `PremiumCalculator.cs` 8, `QuoteService.cs` 4, `UnderwritingRules.cs` 3, `RefundCalculator.cs` 3.
 
-2. **Run the prompt (2 min).** `/find-seams`.
+2. **Run the skill (2 min).** `/find-seams`.
 
    Expect `docs/modernisation-seams.md`: candidate table, quadrants, first slice `IPremiumCalculator`, "must be true before" list, and `RefundCalculator` as the next candidate.
 
@@ -255,7 +259,7 @@ Agent installation steps: Microsoft Learn, *Install GitHub Copilot upgrade*.
 
 4. **Verify (30 s).** `dotnet test`: 163 passed in the reference solution (counts vary with the tests the agent adds).
 
-**If it goes wrong:** if the skill is not picked up, check that Agent Skills are enabled in VS Code (release-dependent setting) and the path is `.github/skills/<name>/SKILL.md`. Copilot CLI loads skills from that folder automatically. Otherwise name it in the prompt. Fallback: `git switch -c demo5-fallback solution-5`.
+**If it goes wrong:** if the skill is not picked up, check the path is `.github/skills/<name>/SKILL.md`, the `name` matches the folder, and the session uses the Copilot harness. Otherwise invoke it directly: `/introduce-seam-with-parallel-run RefundCalculator`. Fallback: `git switch -c demo5-fallback solution-5`.
 
 **Reset:** `git reset --hard demo5-start && git clean -fd`.
 
@@ -284,5 +288,6 @@ Agent installation steps: Microsoft Learn, *Install GitHub Copilot upgrade*.
 | `dotnet --version` shows the Homebrew SDK | `source scripts/dotnet-env.sh` was not run in this terminal, or VS Code was not started from it. |
 | `NU1903 Newtonsoft.Json` warning | Expected on .NET 8. Removed by the upgrade. |
 | Port 5080 in use | `lsof -ti tcp:5080` then `kill <pid>`. |
+| `/trace-flow` or another skill missing from the `/` menu | Check `.github/skills/<name>/SKILL.md` exists, `name` matches the folder, and VS Code is in a Copilot harness session. Start a new session after adding skills. |
 | `@upgrade` not recognised | Install the **GitHub Copilot upgrade** extension or the CLI plugin; restart the editor. |
 | Old quotes after a demo | Delete `src/Harbour.Web/harbour.db`. |
