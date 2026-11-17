@@ -18,7 +18,7 @@ Runs entirely on macOS (also Linux and Windows) with VS Code and Copilot CLI aga
 | `src/Harbour.Web` | ASP.NET Core MVC application and `api/quotes` endpoints |
 | `tests/Harbour.CharacterisationTests` | NUnit tests pinning current behaviour (64 at `main`) |
 | `.github/skills/` | `/map-codebase`, `/trace-flow`, `/extract-rules`, `/find-seams` (write Markdown under `docs/`), `mermaid-diagrams` (rules plus a validator) |
-| `scripts/` | `setup-mac.sh`, `dotnet-env.sh`, `run.sh`, `smoke.sh`, `churn.sh` |
+| `scripts/` | `goto.sh` (switch demo state), `setup-mac.sh`, `dotnet-env.sh`, `run.sh`, `smoke.sh`, `churn.sh` |
 
 `main` contains no generated documentation and no `.github/copilot-instructions.md`. The demos create them.
 
@@ -32,7 +32,10 @@ scripts/run.sh                  # http://localhost:5080
 scripts/smoke.sh                # in a second terminal: quote, bind, cancel
 ```
 
-## Refs
+## Demo states
+
+Use `scripts/goto.sh <0-5>` to move between them (see DEMO.md).
+
 
 | Ref | State |
 |---|---|
