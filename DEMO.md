@@ -134,7 +134,7 @@ Terminal **A1** (window A):
 ```bash
 source scripts/dotnet-env.sh
 scripts/smoke.sh
-# Indicative premium: 425.00 / Quote: {...} / Policy 1 starts <tomorrow> / Refund: £425.00
+# Indicative premium: 425.00 / Quote: {...} / Policy <n> starts <tomorrow's date> / Refund: £425.00
 ```
 
 Stop the app in **A2** with Ctrl+C, then in **A1**:
