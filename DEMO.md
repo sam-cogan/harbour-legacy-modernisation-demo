@@ -244,7 +244,35 @@ git switch prerun/demo1
 
 **Message:** Copilot can orient in an unfamiliar solution in minutes. Every claim carries a file and line, and every claim is a hypothesis until confirmed.
 
-**Starting state:** window A on `prerun/demo1` with the three preview tabs open (section 3.5). Terminal **L** at the `copilot` prompt in `~/repos/harbour-live`.
+**Set up (before the session starts).** These repeat sections 3.4 and 3.5 so this demo can be prepared on its own. The worktrees must exist (section 2.3).
+
+Terminal **A1** (VS Code window A, `~/repos/harbour-legacy-modernisation-demo`), present from the pre-run branch:
+
+```bash
+cd ~/repos/harbour-legacy-modernisation-demo
+source scripts/dotnet-env.sh
+git status --short                  # must be empty; otherwise git stash -u
+git switch prerun/demo1
+git log --oneline main..HEAD        # 3 "Pre-run:" commits + 1 hand edit
+ls docs docs/flows                  # business-rules.md, codebase-map.md, flows/quote-flow.md
+```
+
+In window A open these as Markdown preview tabs (open the file, then Cmd+Shift+V): `docs/codebase-map.md`, `docs/flows/quote-flow.md`, `docs/business-rules.md`. Also open `.github/skills/map-codebase/SKILL.md` as a normal editor tab.
+
+Terminal **L** (separate macOS Terminal window, `~/repos/harbour-live`), live run from the untouched baseline:
+
+```bash
+cd ~/repos/harbour-live
+git branch --show-current           # live/skills
+git reset --hard demo-start && git clean -fd
+ls docs 2>/dev/null                 # nothing: no docs folder on demo-start
+source scripts/dotnet-env.sh
+copilot --allow-all-tools
+```
+
+Leave `copilot` at its prompt. Do not run anything in **L** until step 1.
+
+**Starting state:** window A on `prerun/demo1` with the preview tabs open; terminal **L** at the `copilot` prompt in `~/repos/harbour-live` on `live/skills` (= `demo-start`, no `docs/`).
 
 1. **Start the skill live (30 s).** Terminal **L**, type:
    ```
@@ -282,6 +310,8 @@ git switch prerun/demo1
 
 **Message:** choose where to cut with evidence from git history, coupling and tests.
 
+**Starting state:** continues from Demo 1. Window A on `prerun/demo1`; terminal **L** at the `copilot` prompt in `~/repos/harbour-live`, with Demo 1's `/map-codebase` finished. Running `/find-seams` in the same `harbour-live` folder is fine: it writes a different file. If you prepare Demo 2 on its own, run the terminal **L** block from Demo 1's set-up first.
+
 1. **Start the skill live (15 s).** Terminal **L**, at the `copilot` prompt:
    ```
    /find-seams
@@ -291,7 +321,7 @@ git switch prerun/demo1
    ```bash
    git switch prerun/demo2
    ```
-   Open `docs/modernisation-seams.md` in Markdown preview.
+   Expect `Switched to branch 'prerun/demo2'`. The Demo 1 preview tabs stay open (their files are unchanged on this branch). Open `docs/modernisation-seams.md` and press Cmd+Shift+V for the preview.
 
 3. **Raw data (30 s).** Terminal **A1**:
    ```bash
