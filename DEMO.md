@@ -139,11 +139,11 @@ Record Demo 3 once as a backup video. Then leave the folder at state 0, close ot
 **Start:** state 2, where Demo 2 ended. Start a new Copilot Chat session.
 
 1. **Start the agent (1 min).** Copilot Chat: `@upgrade` (or **Upgrade** in the Agent picker), then:
-   > Assess the HarbourMotor solution for an upgrade from .NET 8 to .NET 10. Follow your full upgrade workflow: write the assessment to `.github/upgrades/`, then stop and wait for my review before planning. Do not edit any project or source files until I approve the plan. Constraints for later: keep the Program and Startup hosting model, do not modernise anything not required for the upgrade, do not change behaviour, and all characterisation tests must pass on .NET 10.
+   > Assess the HarbourMotor solution for an upgrade from .NET 8 to .NET 10. Follow your full upgrade workflow: open the Upgrade Dashboard, write the assessment to `.github/upgrades/`, then stop and wait for my review before planning. Do not edit any project or source files until I approve the plan. Constraints for later: keep the Program and Startup hosting model, do not modernise anything not required for the upgrade, do not change behaviour, and all characterisation tests must pass on .NET 10.
 
    Check the chat header shows **upgrade**, not plain Agent mode. A plain "upgrade X" request lets it skip the assessment and edit `.csproj` files straight away; if that happens, stop it, run `scripts/goto.sh 2` and start again.
 
-   There is no browser report or dashboard: the assessment, plan and tasks are Markdown files, so open them with Markdown preview.
+   The agent should open the **Upgrade Dashboard** (titled **Code Upgrade**) in your browser: Assessment, Plan and Progress tabs, updated live. Keep it on the second screen and switch to it at each stage. If it doesn't open, say "show the upgrade dashboard". The same content is in `.github/upgrades/<scenarioId>/` as Markdown if the dashboard fails.
 
    When it asks:
    - Target: **.NET 10 (LTS)**. (.NET 11 exists but is a short-term release.)
