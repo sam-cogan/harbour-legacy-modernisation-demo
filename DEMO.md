@@ -208,7 +208,30 @@ Start a new Copilot Chat session.
 
 4. **The switch (30 s).** Open `src/Harbour.Web/appsettings.json`: `"PremiumCalculator": "Legacy"`. Explain: production moves to `Parallel` (both run, differences logged, legacy answer returned), then to `New`.
 
-**If it overruns:** `scripts/goto.sh 4`, then `git diff --stat demo4-start` and `dotnet test | tail -1` (145 passed).
+**If it overruns:** `scripts/goto.sh 4`, then walk the result:
+
+1. `git diff --stat demo4-start`: the new files are `IPremiumCalculator`, `LegacyPremiumCalculator` (renamed, code untouched), `RatingTablePremiumCalculator`, `ParallelRunPremiumCalculator` and `PremiumCalculatorFactory`. `QuoteService` now asks the factory instead of creating `PremiumCalculator` itself. That one change is the seam.
+2. `dotnet test | tail -1`: 145 passed. Why 145, not 65: the 39 pricing cases became a contract run against each implementation.
+
+   | Tests | Count |
+   |---|---|
+   | Pricing contract on `Legacy` | 39 |
+   | Pricing contract on `RatingTable` (new) | 39 |
+   | Parallel run: same 39 cases, plus one proving a mismatch is logged | 40 |
+   | Factory defaults to `Legacy` | 1 |
+   | Unchanged: underwriting 16, refunds 8, archive 2 | 26 |
+
+   Point: no new expectations were written for the new code. It has to give the same answers as the old code for every recorded case.
+3. Open `src/Harbour.Web/appsettings.json`: `"PremiumCalculator": "Legacy"`. The setting is read by `PremiumCalculatorFactory`:
+   - `Legacy` (default): the old code only. Shipping the new code changes nothing.
+   - `Parallel`: both run on every quote, differences are logged as `Premium mismatch: primary X, candidate Y`, and the customer gets the legacy price. Run this in production until the mismatch log stays empty.
+   - `New`: the new code only. Rolling back is setting it back to `Legacy`; no redeploy.
+4. Optional, live (1 min): run it in `Parallel` without editing the file, using an environment variable:
+   ```bash
+   Harbour__PremiumCalculator=Parallel scripts/run.sh     # terminal 1, wait for "Now listening"
+   scripts/smoke.sh                                       # terminal 2: £425.00 quote, no mismatch lines in terminal 1
+   ```
+   No mismatch lines is the result: the new calculator agreed. Ctrl+C to stop.
 
 ---
 
