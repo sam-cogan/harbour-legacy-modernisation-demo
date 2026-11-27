@@ -39,14 +39,14 @@ Use `scripts/goto.sh <0-5>` to move between them (see DEMO.md).
 
 | Ref | State |
 |---|---|
-| `main` / `demo-start` (tag) | .NET 8 baseline. Live runs of Demo 1 and Demo 2 start here. |
-| `prerun/demo1` (branch) | Baseline + output of `/map-codebase`, `/trace-flow`, `/extract-rules`, produced by the skills. Present Demo 1 from here. |
-| `prerun/demo2` (branch) | `prerun/demo1` + output of `/find-seams`. Present Demo 2 from here. |
+| `main` / `demo-start` (tag) | .NET 8 baseline. Demo 1 and Demo 2 start here. |
+| `prerun/demo1` (branch) | Baseline + output of `/map-codebase`, `/trace-flow`, `/extract-rules`, produced by the skills. Review Demo 1 results from here. |
+| `prerun/demo2` (branch) | `prerun/demo1` + output of `/find-seams`. Review Demo 2 results from here. |
 | `demo3-start` (tag) | Same as `prerun/demo2`. Start Demo 3 here. |
 | `demo4-start` (tag) | Upgraded to .NET 10. Start Demo 4 here. |
 | `demo5-start` (tag) | `IPremiumCalculator` seam in place. Start Demo 5 here. |
 | `solutions` (branch) | One commit per demo showing a finished outcome. |
-| `solution-1` … `solution-5` (tags) | Finished state of each demo (1 and 2 equal the pre-run branches). Fallback if a live demo misbehaves. |
+| `solution-1` … `solution-5` (tags) | Finished state of each demo (1 and 2 equal the pre-run branches). Fallback if a Copilot run misbehaves. |
 
 ## Verification status
 
